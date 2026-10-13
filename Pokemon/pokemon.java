@@ -1,69 +1,137 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class pokemon here.
- * 
- * @author (your name) 
- * @version (a version number or a date)
+ * Class representing a Pokemon entity in Greenfoot.
  */
 public class pokemon extends Actor
 {
-    /**
-     * Act - do whatever the pokemon wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
     private int hp;
+    private int maxHp;
     private int ap;
     private String name;
     private GreenfootImage img;
     private boolean outStatus;
-    private attack Attack;
+    private attack attackObj;
     private String type;
+
+    /**
+     * Main constructor for creating a Pokemon instance.
+     */
+    public pokemon(int hp, int ap, String name, String attackName, int attackPower, String type) {
+    this.hp = hp;
+    this.maxHp = hp;
+    this.ap = ap;
+    this.name = name;
+    this.attackObj = new attack(attackName, attackPower);
+    this.type = type;
+    this.outStatus = false;
     
-    public pokemon(int hp, int ap, String name, String attack, String type){
-        this.hp = hp;a
-        this.ap = ap;
-        this.name = name;
-        this.Attack = new Attack(attack);
-        this.img = new GreenFootImage(name = "");
-        this.type = type;
-        this.outstatus = false;
+    try {
+        this.img = new GreenfootImage(name.toLowerCase() + ".png");
+        
+        // Resize image to width 80px and height 80px (adjust values as needed)
+        this.img.scale(80, 80); 
+        
+        setImage(this.img);
+    } catch (Exception e) {
+        System.out.println("Image not found for " + name + ". Using default image.");
     }
-    public String getType(){
+}
+
+    /**
+     * Attacks a target user or opponent Pokemon.
+     */
+    public void attack(user target) {
+        if (isOut()) {
+            System.out.println(this.name + " is fainted and cannot attack!");
+            return;
+        }
+
+        if (this.attackObj != null) {
+            int totalDamage = this.attackObj.getPower() + this.ap;
+            System.out.println(this.name + " uses " + this.attackObj.getName() + " dealing " + totalDamage + " damage!");
+            
+            if (target != null) {
+                target.takeDamage(totalDamage);
+            }
+        }
+    }
+
+    /**
+     * Heals the Pokemon by a specified amount without exceeding max HP.
+     */
+    public void heal(int amount) {
+        if (isOut()) {
+            System.out.println(this.name + " is fainted and cannot be healed!");
+            return;
+        }
+
+        this.hp += amount;
+        if (this.hp > this.maxHp) {
+            this.hp = this.maxHp;
+        }
+
+        System.out.println(this.name + " healed for " + amount + " HP. Current HP: " + this.hp + "/" + this.maxHp);
+    }
+
+    /**
+     * Reduces HP when taking damage and sets outStatus if HP hits 0.
+     */
+    public void takeDamage(int amount) {
+        this.hp -= amount;
+        System.out.println(this.name + " took " + amount + " damage!");
+        
+        if (this.hp <= 0) {
+            this.hp = 0;
+            this.outStatus = true;
+            System.out.println(this.name + " has fainted!");
+        }
+    }
+
+    /**
+     * Prints information about the active attack.
+     */
+    public void printAttack() {
+        if (this.attackObj != null) {
+            System.out.println("Attack Name: " + this.attackObj.getName() + " | Power: " + this.attackObj.getPower());
+        }
+    }
+
+    // --- Getters ---
+
+    public String getType() {
         return this.type;
-    }    
-    public void attack (String attackName, user enemy){
-        
     }
-    public void takeDamage(int amount){
-        this.hp = this.hp - amount;
+
+    public int getAttackPower() {
+        return this.attackObj != null ? this.attackObj.getPower() : 0;
     }
-    public void heal(){
-        
-    }
-    public void printAttack(){
-    
-    }
-    public getAttackPower(String attackName, user enemy){
-        return this.attack = new attack(attack);
-    }
-    public int getHp(){
+
+    public int getHp() {
         return this.hp;
     }
-    public int getAp(){
+
+    public int getMaxHp() {
+        return this.maxHp;
+    }
+
+    public int getAp() {
         return this.ap;
     }
-    public String getName(){
+
+    public String getName() {
         return this.name;
     }
-    public boolean isOut(){
-        return this.outstatus;
+
+    public boolean isOut() {
+        return this.outStatus;
     }
-    public attack getAttack(){
-        return this.attack
+
+    public attack getAttack() {
+        return this.attackObj;
     }
-    public void act()
-    {
-        // Add your action code here.
+
+    public void act() {
+        // Add step-by-step frame logic here if needed
     }
 }

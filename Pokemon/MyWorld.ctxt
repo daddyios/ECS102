@@ -1,7 +1,22 @@
 #BlueJ class context
 comment0.target=MyWorld
-comment0.text=\r\n\ Write\ a\ description\ of\ class\ MyWorld\ here.\r\n\ \r\n\ @author\ (your\ name)\ \r\n\ @version\ (a\ version\ number\ or\ a\ date)\r\n
+comment0.text=\r\n\ Main\ World\ class\ for\ initializing\ and\ running\ the\ Pokemon\ battle\ scenario.\r\n\ \r\n\ @author\ (your\ name)\ \r\n\ @version\ (a\ version\ number\ or\ a\ date)\r\n
 comment1.params=
 comment1.target=MyWorld()
-comment1.text=\r\n\ Constructor\ for\ objects\ of\ class\ MyWorld.\r\n\ \r\n
-numComments=2
+comment1.text=\r\n\ Constructor\ for\ objects\ of\ class\ MyWorld.\r\n
+comment2.params=
+comment2.target=void\ setupBattle()
+comment2.text=\r\n\ Instantiates\ Pokemon,\ Trainers,\ HealthBars,\ and\ places\ them\ in\ the\ World.\r\n
+comment3.params=
+comment3.target=void\ act()
+comment3.text=\r\n\ Game\ loop\ executing\ turn\ actions\ continuously.\r\n
+comment4.params=
+comment4.target=void\ handlePlayerTurn()
+comment4.text=\r\n\ Reads\ player\ input\ for\ attacking\ or\ healing.\r\n
+comment5.params=
+comment5.target=void\ endPlayerTurn()
+comment5.text=\r\n\ Transitions\ control\ from\ player\ turn\ to\ computer\ turn.\r\n
+comment6.params=
+comment6.target=void\ handleComputerTurn()
+comment6.text=\r\n\ Controls\ computer\ AI\ decision-making.\r\n
+numComments=7

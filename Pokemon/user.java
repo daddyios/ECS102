@@ -1,19 +1,42 @@
 import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 
 /**
- * Write a description of class user here.
- * 
- * @author (your name) 
- * @version (a version number or a date)
+ * Class representing a User/Trainer that commands Pokemon or receives attacks.
  */
 public class user extends Actor
 {
-    /**
-     * Act - do whatever the user wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
-    public void act()
-    {
-        // Add your action code here.
+    private pokemon activePokemon;
+    private int playerHp = 100;
+
+    public user() {
+        // Constructor initialization
+    }
+
+    public user(pokemon activePokemon) {
+        this.activePokemon = activePokemon;
+    }
+
+    public void setActivePokemon(pokemon p) {
+        this.activePokemon = p;
+    }
+
+    public pokemon getActivePokemon() {
+        return this.activePokemon;
+    }
+
+    public void takeDamage(int amount) {
+        this.playerHp -= amount;
+        if (this.playerHp < 0) {
+            this.playerHp = 0;
+        }
+        System.out.println("User took " + amount + " damage! Remaining User HP: " + this.playerHp);
+    }
+
+    public int getPlayerHp() {
+        return this.playerHp;
+    }
+
+    public void act() {
+        // Add player controls or turn management here
     }
 }

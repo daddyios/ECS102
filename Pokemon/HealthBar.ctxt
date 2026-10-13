@@ -1,0 +1,11 @@
+#BlueJ class context
+comment0.target=HealthBar
+comment0.text=\r\n\ Visual\ HealthBar\ actor\ that\ tracks\ and\ displays\ a\ Pokemon's\ HP.\r\n
+comment1.params=target
+comment1.target=HealthBar(pokemon)
+comment2.params=
+comment2.target=void\ act()
+comment3.params=
+comment3.target=void\ updateBar()
+comment3.text=\r\n\ Redraws\ the\ health\ bar\ image\ based\ on\ target\ Pokemon's\ current\ HP.\r\n
+numComments=4
